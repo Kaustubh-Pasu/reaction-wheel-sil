@@ -8,3 +8,18 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(rwsil_demo app/main.cpp)
 target_compile_options(rwsil_demo PRIVATE -Wall -Wextra)
+
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.tar.gz
+)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+add_executable(rwsil_tests tests/smoke_test.cpp)
+target_link_libraries(rwsil_tests PRIVATE GTest::gtest_main)
+target_compile_options(rwsil_tests PRIVATE -Wall -Wextra)
+
+include(GoogleTest)
+gtest_discover_tests(rwsil_tests)
