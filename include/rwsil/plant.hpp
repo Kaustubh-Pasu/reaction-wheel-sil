@@ -8,11 +8,11 @@ namespace rwsil {
         double sat_angle = 0.0; // rad
     };
 
-    struct PlantParamsP{
-        double sat_inertia = 0.0; // kg*m^2
+    struct PlantParams{
+        double sat_inertia = 0.05; // kg*m^2
         double wheel_inertia = 0.0005; // kg*m^2
         double friction = 0.000001; // N*m*s/rad
     };
 
-    void step(PlantState& state, const PlantParamsP& params, double motor_torque, double dt);
+    void step(PlantState& state, const PlantParams& params, double motor_torque, double dt);
 }
