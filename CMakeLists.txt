@@ -17,11 +17,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-add_library(rwsil src/plant.cpp)
+add_library(rwsil src/plant.cpp src/sensors.cpp)
 target_include_directories(rwsil PUBLIC include)
 target_compile_options(rwsil PRIVATE -Wall -Wextra)
 enable_testing()
-add_executable(rwsil_tests tests/smoke_test.cpp tests/plant_test.cpp)
+add_executable(rwsil_tests tests/smoke_test.cpp tests/plant_test.cpp tests/sensors_test.cpp)
 target_link_libraries(rwsil_tests PRIVATE rwsil GTest::gtest_main)
 target_compile_options(rwsil_tests PRIVATE -Wall -Wextra)
 
