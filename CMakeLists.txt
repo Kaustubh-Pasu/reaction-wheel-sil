@@ -17,7 +17,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-add_library(rwsil src/plant.cpp src/sensors.cpp src/kalman.cpp)
+add_library(rwsil src/plant.cpp src/sensors.cpp src/kalman.cpp src/controller.cpp)
 target_link_libraries(rwsil_demo PRIVATE rwsil)
 target_include_directories(rwsil PUBLIC include)
 target_compile_options(rwsil PRIVATE -Wall -Wextra)
