@@ -28,5 +28,7 @@ TEST(Estimator, BeatsRawSensor) {
     }
   }
 
-  EXPECT_LT(guess_error, sensor_error);
+  // squared errors: 10x smaller means about 3x closer
+  EXPECT_LT(guess_error, sensor_error / 10);
+  EXPECT_NEAR(estimator.bias(), 0.02, 0.002); // it found the gyro bias
 }
