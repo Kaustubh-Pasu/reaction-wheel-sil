@@ -12,4 +12,17 @@ double Gyro::read(double true_rate, double dt) {
   return true_rate + bias_ + noise;
 }
 
+AngleSensor::AngleSensor(unsigned seed) : rng_(seed) {}
+
+std::optional<double> AngleSensor::read(double true_angle) {
+  steps_ += 1;
+
+  if (steps_ < 100) {
+    return std::nullopt;
+  }
+
+  steps_ = 0;
+  return true_angle + 0.02 * unit_(rng_);
+}
+
 } // namespace rwsil
