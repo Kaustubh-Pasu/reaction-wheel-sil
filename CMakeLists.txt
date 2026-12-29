@@ -22,7 +22,7 @@ target_link_libraries(rwsil_demo PRIVATE rwsil)
 target_include_directories(rwsil PUBLIC include)
 target_compile_options(rwsil PRIVATE -Wall -Wextra)
 enable_testing()
-add_executable(rwsil_tests tests/smoke_test.cpp tests/plant_test.cpp tests/sensors_test.cpp tests/kalman_test.cpp test/controller_test.cpp)
+add_executable(rwsil_tests tests/smoke_test.cpp tests/plant_test.cpp tests/sensors_test.cpp tests/kalman_test.cpp tests/controller_test.cpp)
 target_link_libraries(rwsil_tests PRIVATE rwsil GTest::gtest_main)
 target_compile_options(rwsil_tests PRIVATE -Wall -Wextra)
 
