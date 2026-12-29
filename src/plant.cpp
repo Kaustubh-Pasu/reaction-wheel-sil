@@ -7,10 +7,10 @@ namespace rwsil {
         double friction_torque = params.friction * (state.wheel_speed - state.sat_rate);
         double wheel_torque = applied_torque - friction_torque;
         double wheel_acceleration = wheel_torque / params.wheel_inertia;
-        double sat_acceleration = -wheel_torque / params.sat_inertia;
-        double wheel_speed_change = wheel_acceleration * dt;
-        double sat_speed_change = sat_acceleration * dt;
-        state.wheel_speed += wheel_speed_change;
+        double new_wheel_speed = std::clamp(state.wheel_speed + wheel_acceleration * dt, -params.max_wheel_speed, params.max_wheel_speed);
+        double wheel_speed_change = new_wheel_speed - state.wheel_speed;
+        double sat_speed_change = -wheel_speed_change * params.wheel_inertia / params.sat_inertia;
+        state.wheel_speed = new_wheel_speed;
         state.sat_rate += sat_speed_change;
         state.sat_angle += state.sat_rate * dt;
     }
